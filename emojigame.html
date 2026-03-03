@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhiteX Global Emoji Challenge</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', sans-serif;
+    background: #ffe4b5;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 { color: #ff4500; }
+  #gameBox {
+    background: #fff;
+    border: 3px solid #ff7b00;
+    border-radius: 15px;
+    padding: 20px;
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+    min-height: 250px;
+    text-align: center;
+  }
+  #emoji { font-size: 60px; margin: 20px 0; }
+  #lyric { font-size: 18px; color:#333; margin: 10px 0; }
+  input[type=text] {
+    font-size: 20px;
+    padding: 8px;
+    width: 70%;
+    border-radius: 8px;
+    border: 2px solid #ff7b00;
+  }
+  button {
+    margin: 10px;
+    padding: 12px 18px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #ffb347;
+    color: white;
+    transition: 0.2s;
+  }
+  button:hover { transform: scale(1.1); background: #ff7b00; }
+  #hintBtn { background-color: #4CAF50; }
+  #hint { margin-top: 15px; font-size: 18px; color: #333; display:none; }
+  #tries { font-size: 18px; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<h1>Lyve Emoji Challenge 😎</h1>
+<div id="gameBox">
+  <div id="emoji"></div>
+  <div id="lyric"></div>
+  <input type="text" id="userInput" placeholder="Type your answer here">
+  <div>
+    <button id="submitBtn">Submit</button>
+    <button id="hintBtn">Tap for Hint</button>
+  </div>
+  <div id="hint"></div>
+  <div id="tries">Wrong tries: 0 / 5</div>
+</div>
+
+<script>
+const questions = [
+  {type:"lyric", lyric:'Give me this song name: "Spider-Man in Control"', answer:"Something just like this", hint:"Coldplay & Chainsmokers 🎵"},
+  {type:"emoji", emoji:"😎", name:"smiling face with sunglasses", hint:"Cool 😎"},
+  {type:"emoji", emoji:"🔥", name:"fire", hint:"Hot 🔥"},
+  {type:"emoji", emoji:"💯", name:"hundred points", hint:"Perfect score 💯"},
+  {type:"emoji", emoji:"🎶", name:"musical notes", hint:"Music 🎵"},
+  {type:"emoji", emoji:"🤪", name:"zany face", hint:"Silly 🤪"},
+  {type:"emoji", emoji:"🎉", name:"party popper", hint:"Celebrate 🎊"},
+  {type:"emoji", emoji:"🧠", name:"brain", hint:"Think smart 🧠"},
+  {type:"emoji", emoji:"💡", name:"light bulb", hint:"Idea 💡"},
+  {type:"emoji", emoji:"🥳", name:"partying face", hint:"Fun 🥳"}
+];
+
+let current = 0;
+let wrongTries = 0;
+const maxTries = 5;
+
+const emojiDiv = document.getElementById('emoji');
+const lyricDiv = document.getElementById('lyric');
+const userInput = document.getElementById('userInput');
+const submitBtn = document.getElementById('submitBtn');
+const hintBtn = document.getElementById('hintBtn');
+const hintDiv = document.getElementById('hint');
+const triesDiv = document.getElementById('tries');
+
+function loadQuestion(){
+  wrongTries = 0;
+  triesDiv.innerText = `Wrong tries: ${wrongTries} / ${maxTries}`;
+  hintDiv.style.display = 'none';
+  hintDiv.innerText = '';
+  userInput.value = '';
+  
+  if(current >= questions.length){
+    alert("🎉 Congrats! You finished all 10 challenges! Share globally and win 10k Kyats! 💸");
+    location.reload();
+    return;
+  }
+  
+  const q = questions[current];
+  if(q.type === "emoji"){
+    emojiDiv.innerText = q.emoji;
+    lyricDiv.innerText = "";
+  } else if(q.type === "lyric"){
+    lyricDiv.innerText = q.lyric;
+    emojiDiv.innerText = "";
+  }
+}
+
+submitBtn.onclick = () => {
+  const answer = userInput.value.trim().toLowerCase();
+  const q = questions[current];
+  let correctAnswer = q.type === "emoji" ? q.name.toLowerCase() : q.answer.toLowerCase();
+  
+  if(answer === correctAnswer){
+    current++;
+    loadQuestion();
+  } else {
+    wrongTries++;
+    triesDiv.innerText = `Wrong tries: ${wrongTries} / ${maxTries}`;
+    if(wrongTries >= maxTries){
+      alert("You typed wrong 5 times! Game Over 😭");
+      location.reload();
+    }
+  }
+}
+
+hintBtn.onclick = () => {
+  const q = questions[current];
+  hintDiv.style.display = 'block';
+  hintDiv.innerText = "Hint: " + q.hint;
+}
+
+// Start first question
+loadQuestion();
+</script>
+
+</body>
+</html>
